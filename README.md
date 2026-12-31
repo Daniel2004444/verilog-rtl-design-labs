@@ -1,6 +1,6 @@
 # Verilog RTL Design & Verification Labs
 
-Educational Verilog projects organized for an ASIC/FPGA portfolio. Eight lab designs/groups with RTL source and testbenches. The Verilog **module names are preserved** from the original coursework; descriptive filenames do not change module identifiers.
+Educational Verilog projects organized for an ASIC/FPGA portfolio. Eight previously verified lab groups plus a UART lab and an asynchronous FIFO lab with RTL source and testbenches. The Verilog **module names are preserved** from the original coursework; descriptive filenames do not change module identifiers.
 
 ## Projects
 
@@ -14,10 +14,12 @@ Educational Verilog projects organized for an ASIC/FPGA portfolio. Eight lab des
 | `04_register_file` | 8x16 register file with async reset, registered read | Read/write/hold/reset/enable conflicts (new) |
 | `05_crc_lfsr` | Serial LSB-first 8-bit CRC | 10 supplied reference vectors and VALID checks |
 | `06_garage_door_fsm` | Three-state Moore garage-door controller | Six directed 50 MHz checks |
+| `07_uart` | Full-duplex UART transmitter and receiver | Three documented passing simulation scenarios (separate from eight-group tally) |
+| `08_async_fifo` | 8-entry asynchronous FIFO, Gray pointers and two-clock CDC synchronizers | Nine-byte directed self-checking TB added; passing run not yet documented |
 
 ## Verification results (23 November 2026)
 
-The complete regression was executed by the project author in **ModelSim ALTERA 10.1d** on Windows. The recorded output reports **127 passing checks, 0 failures, across all eight design groups**:
+The previously verified eight-group regression was executed by the project author in **ModelSim ALTERA 10.1d** on Windows. The recorded output reports **127 passing checks, 0 failures, across all eight design groups**:
 
 | Design group | Passing checks | Failures |
 |---|---:|---:|
@@ -33,7 +35,7 @@ The complete regression was executed by the project author in **ModelSim ALTERA 
 
 These are directed simulation checks, **not** exhaustive proof, formal verification, synthesis, timing closure, or physical implementation. See `VERIFICATION_RESULTS.md` for evidence and scope.
 
-## Run all eight labs in ModelSim
+## Run the original eight verified labs in ModelSim
 
 Download/extract this folder and open **ModelSim Transcript**. Change to its actual location:
 
@@ -55,3 +57,8 @@ The script compiles each design/testbench, runs each simulation, and prints summ
 - CRC vectors are reconstructed from the assignment values; CRC test data files are resolved relative to the **repository root**.
 
 See `AUDIT.md` and `CHANGES.md` for a source-by-source review and changes.
+
+## Additional labs
+
+- [Full-duplex UART](07_uart/README.md): independent UART lab with three recorded passing test cases.
+- [Asynchronous FIFO](08_async_fifo/README.md): RTL and a nine-byte, dual-clock testbench are available; a successful simulation run has not yet been recorded. The FIFO is **not** included in the 127 verified checks above.
